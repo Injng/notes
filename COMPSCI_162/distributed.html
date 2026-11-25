@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-11-19 Thu 15:31 -->
+<!-- 2026-11-24 Tue 17:06 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Distributed Systems</title>
@@ -127,16 +127,39 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org571b195">1. Protocols</a></li>
-<li><a href="#org7a98184">2. End-to-End Argument</a></li>
-<li><a href="#orgbddad81">3. Distributed Decision Making</a>
+<li><a href="#org19c6272">1. Protocols</a></li>
+<li><a href="#org403a1f4">2. End-to-End Argument</a></li>
+<li><a href="#org81f2d8d">3. Distributed Decision Making</a>
 <ul>
-<li><a href="#org9ab9638">3.1. General&rsquo;s Paradox</a></li>
-<li><a href="#orgaa92f26">3.2. Two-Phase Commit</a></li>
-<li><a href="#orgfe91678">3.3. Byzantine General&rsquo;s Problem</a></li>
+<li><a href="#orgd79ab6e">3.1. General&rsquo;s Paradox</a></li>
+<li><a href="#org7587851">3.2. Two-Phase Commit</a></li>
+<li><a href="#org1545eea">3.3. Byzantine General&rsquo;s Problem</a></li>
 </ul>
 </li>
-<li><a href="#org74054d3">4. Remote Procedure Calls</a></li>
+<li><a href="#orgf4cf8e9">4. Remote Procedure Calls</a></li>
+<li><a href="#orgf2abe83">5. Distributed File Systems</a>
+<ul>
+<li><a href="#org0696fe1">5.1. Virtual Filesystem Switch</a></li>
+<li><a href="#orgd385591">5.2. Network File System</a></li>
+<li><a href="#org1091f70">5.3. Andrew File System</a></li>
+<li><a href="#org421d679">5.4. Network-Attached Storage</a></li>
+</ul>
+</li>
+<li><a href="#org6b7cc74">6. Networking</a>
+<ul>
+<li><a href="#org05881ab">6.1. Physical Layer</a></li>
+<li><a href="#orgcfa41c5">6.2. Datalink Layer</a>
+<ul>
+<li><a href="#org2f2db77">6.2.1. MAC Protocols</a></li>
+</ul>
+</li>
+<li><a href="#org60c3077">6.3. Network Layer</a>
+<ul>
+<li><a href="#orga2a9952">6.3.1. IPv4 Address Space</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 </div>
 </div>
@@ -147,15 +170,15 @@ A <b>centralized system</b> consists of major functions performed by a single ph
 <p>
 However, reality has been disappointing at times. We see worse avilability since a distributed system ends up being dependent on every machine being up (&ldquo;a distributed system is one in which the failure of a computer you didn&rsquo;t even know existed can render your own computer unusable&rdquo; — Leslie Lamport). It often has worse reliability, as the system could lose data if any machine crashes. Coordination is also generally more difficult, as we must coordinate multiple copies of shared state information. Security is an issue as well: can you trust the other members of a distributed application enough to even perform a protocol correctly?
 </p>
-<div id="outline-container-org571b195" class="outline-2">
-<h2 id="org571b195"><span class="section-number-2">1.</span> Protocols</h2>
+<div id="outline-container-org19c6272" class="outline-2">
+<h2 id="org19c6272"><span class="section-number-2">1.</span> Protocols</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Distributed systems have to communicate, and they do so via <i>communication protocols</i>. The Internet, for example uses many protocols, but there is only <i>one network-layer protocol</i>: <b>IP</b>.
 </p>
 
 
-<div id="org077b047" class="figure">
+<div id="org468b137" class="figure">
 <p><img src="../static/COMPSCI_162/distributed1.png" alt="distributed1.png" />
 </p>
 </div>
@@ -171,8 +194,8 @@ This &ldquo;narrow waist&rdquo; facilitates interoperability:
 </ul>
 </div>
 </div>
-<div id="outline-container-org7a98184" class="outline-2">
-<h2 id="org7a98184"><span class="section-number-2">2.</span> End-to-End Argument</h2>
+<div id="outline-container-org403a1f4" class="outline-2">
+<h2 id="org403a1f4"><span class="section-number-2">2.</span> End-to-End Argument</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 &ldquo;End-to-End Arguments in System Design&rdquo; by Saltzer, Reed, and Clark (1984) was a hugely influential paper that proposed what is known as the <b>end-to-end argument</b>: that some types of network functionality can only be correctly implemented <i>end-to-end</i>.
@@ -197,15 +220,15 @@ If hosts can implement functionality correctly, implement it in a lower layer <i
 </p>
 </div>
 </div>
-<div id="outline-container-orgbddad81" class="outline-2">
-<h2 id="orgbddad81"><span class="section-number-2">3.</span> Distributed Decision Making</h2>
+<div id="outline-container-org81f2d8d" class="outline-2">
+<h2 id="org81f2d8d"><span class="section-number-2">3.</span> Distributed Decision Making</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Distributed decision making is desirable as it is more fault tolerant. A groupt of machines can come to a decision even if one or more of them fail during the process.
 </p>
 </div>
-<div id="outline-container-org9ab9638" class="outline-3">
-<h3 id="org9ab9638"><span class="section-number-3">3.1.</span> General&rsquo;s Paradox</h3>
+<div id="outline-container-orgd79ab6e" class="outline-3">
+<h3 id="orgd79ab6e"><span class="section-number-3">3.1.</span> General&rsquo;s Paradox</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Say we have two generals on separate mountains that can only communicate via messengers. Critically, however, these messengers can be captured. The two generals wish to coordinate an attack: if they attack at different times, they all die; if they attack at the same time, they win.
@@ -220,8 +243,8 @@ The answer is no, even if all messages get through. This is because there is no 
 </p>
 </div>
 </div>
-<div id="outline-container-orgaa92f26" class="outline-3">
-<h3 id="orgaa92f26"><span class="section-number-3">3.2.</span> Two-Phase Commit</h3>
+<div id="outline-container-org7587851" class="outline-3">
+<h3 id="org7587851"><span class="section-number-3">3.2.</span> Two-Phase Commit</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 Since we can&rsquo;t solve the General&rsquo;s Paradox (i.e. simultaneous action), let&rsquo;s solve a relaxed problem. We want two or more machines to agree to do something (or not do it), atomically. There are no constraints on time here, just that it will eventually happen.
@@ -607,8 +630,8 @@ However, there is an undesirable feature of two-phase commit, which is that it b
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfe91678" class="outline-3">
-<h3 id="orgfe91678"><span class="section-number-3">3.3.</span> Byzantine General&rsquo;s Problem</h3>
+<div id="outline-container-org1545eea" class="outline-3">
+<h3 id="org1545eea"><span class="section-number-3">3.3.</span> Byzantine General&rsquo;s Problem</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Say we have one general and \(n-1\) lieutenants (\(n\) players total). However, some number of these (including the general) can be <i>malicious</i>. The commanding general must send an order to his lieutenants such that the following <i>integrity constraints</i> apply:
@@ -629,8 +652,8 @@ One solution is the <b>Byzantine Fault Tolerance</b> (BFT) algorithm, which allo
 </div>
 </div>
 </div>
-<div id="outline-container-org74054d3" class="outline-2">
-<h2 id="org74054d3"><span class="section-number-2">4.</span> Remote Procedure Calls</h2>
+<div id="outline-container-orgf4cf8e9" class="outline-2">
+<h2 id="orgf4cf8e9"><span class="section-number-2">4.</span> Remote Procedure Calls</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 <b>Remote procedure call</b> (RPC) is a way to call a procedure on a remote machine such that it looks like an ordinary function call. The idea is that the RPC service automates all the complexity of translating between representations of data on each side and communicating between machines. &ldquo;Stubs&rdquo; provide glue on the client/server, responsible for serializing and/or deserializing incoming or outgoing data. A <i>stub generator</i> is involved to generate these stubs, often from a <b>interface definition language</b> (IDL), which outputs source code in the appropriate language.
@@ -641,6 +664,260 @@ Note that RPC is not performance transparent: there is a lot of overhead involve
 </p>
 </div>
 </div>
+<div id="outline-container-orgf2abe83" class="outline-2">
+<h2 id="orgf2abe83"><span class="section-number-2">5.</span> Distributed File Systems</h2>
+<div class="outline-text-2" id="text-5">
+<p>
+In a distributed <a href="filesystem.html#org2faef87">file system</a>, we want transparent access to files stored on a <i>remote disk</i>. To do this, we <b>mount</b> remote files onto our local file system, where a directory in the local file system resolves to remote files.
+</p>
+</div>
+<div id="outline-container-org0696fe1" class="outline-3">
+<h3 id="org0696fe1"><span class="section-number-3">5.1.</span> Virtual Filesystem Switch</h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+The enabling architecture for this is the <b>virtual filesystem switch</b>, or <b>VFS</b>. VFS acts as an abstraction layer so that the operating system can interact with multiple different types of file systems at the same time:
+</p>
+
+
+<div id="org171549c" class="figure">
+<p><img src="../static/COMPSCI_162/distributed2.png" alt="distributed2.png" />
+</p>
+</div>
+
+<p>
+VFS allows the same syscall interface to be used for different types of file systems: in other words, the API <i>is</i> the VFS interface, rather than any specific type of file system. In VFS, there are four primary object types:
+</p>
+
+<ul class="org-ul">
+<li>superblock: represents a specific mounted filesystem</li>
+<li>inode: represents a specific file</li>
+<li>dentry: represents a directory entry</li>
+<li>file: represents an open file associated with process</li>
+</ul>
+
+<p>
+Note that there is no specific directory object (it is just a file). Additionally, depending on the type of file system, you may need to fit the VFS model by &ldquo;faking&rdquo; the file system to make it look like it has inodes, blocks, etc.
+</p>
+</div>
+</div>
+<div id="outline-container-orgd385591" class="outline-3">
+<h3 id="orgd385591"><span class="section-number-3">5.2.</span> Network File System</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+The <b>Network File System</b> (<b>NFS</b>) was developed by Sun Microsystems in 1984 as a distributed file system. It consists of three layers:
+</p>
+
+<ul class="org-ul">
+<li>the UNIX filesystem interface: open, read, write, etc.</li>
+<li>VFS layer: distinguishes local from remote files</li>
+<li>NFS service layer: the bottom layer that implements the NFS protocol</li>
+</ul>
+
+<p>
+The NFS protocol used RPC for file operations on server. It used the <b>XDR serialization standard</b> for data format independence. It also used <i>write-through caching</i>, which means that modified data was committed to the server&rsquo;s disk before results are returned to the client.
+</p>
+
+<p>
+NFS servers are stateless: each request provides all arguments required for execution. Requests are also <i>idempotent</i>: performing requests multiple times has the same effect as performing them exactly once. For example, doing a <code>remove</code> operation twice on the same file will yield only an <i>advisory error</i> on the second operation.
+</p>
+
+<p>
+The NFS protocol has weak consistency when it comes to caches. It is up to the client to poll the server periodically to check for changes. Thus, when a file is changed by one client, the server is notified, but other clients have the old file until they timeout and check again.
+</p>
+</div>
+</div>
+<div id="outline-container-org1091f70" class="outline-3">
+<h3 id="org1091f70"><span class="section-number-3">5.3.</span> Andrew File System</h3>
+<div class="outline-text-3" id="text-5-3">
+<p>
+The <b>Andrew File System</b> (<b>AFS</b>) developed at Carnegie-Mellon and later folded into commercial products by IBM incorporates <i>callbacks</i>: the servre records who has a copy of each file. On changes, the server immediately tells all clients with the old copy, so clients don&rsquo;t have to spend bandwidth on polling.
+</p>
+
+<p>
+Changes by clients are also not propagated to the server until <code>close()</code> is called. Therefore, updates are visible to other clients <i>only after the file is closed</i>. As a result, you never get &ldquo;partial writes.&rdquo; Although for processes on the same machine, updates are immediately visible to other local programs.
+</p>
+</div>
+</div>
+<div id="outline-container-org421d679" class="outline-3">
+<h3 id="org421d679"><span class="section-number-3">5.4.</span> Network-Attached Storage</h3>
+<div class="outline-text-3" id="text-5-4">
+<p>
+The <b>CAP theorem</b> states that you cannot have consistency, availability, and partition-tolerance at the same time (otherwise known as Brewer&rsquo;s theorem). <b>Consistency</b> means that changes appear to everyone in the same serial order. <b>Availability</b> means that a client can get a result at any time. <b>Partition-tolerance</b> means that the system continues to work even when the network becomes partitioned.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org6b7cc74" class="outline-2">
+<h2 id="org6b7cc74"><span class="section-number-2">6.</span> Networking</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+We define networking protocols into many <i>levels</i>, each with a different responsibility:
+</p>
+
+<ol class="org-ol">
+<li><b>Physical layer</b>: mechanical and electrical network</li>
+<li><b>Link layer</b>: packet formats, error control (e.g. CSMA/CD)</li>
+<li><b>Network layer</b>: network routing and addressing</li>
+<li><b>Transport layer</b>: reliable message delivery</li>
+</ol>
+
+
+<div id="org24477dd" class="figure">
+<p><img src="../static/COMPSCI_162/distributed3.png" alt="distributed3.png" />
+</p>
+</div>
+
+<p>
+We can use the <b>OSI model</b> for layering (Open Systems Interconnection). It defines seven layers, of which <b>Internet Protocol</b> (IP) uses five; the functionalities of the missing layers are provided by the Application layer:
+</p>
+
+
+<div id="org8cf2ad5" class="figure">
+<p><img src="../static/COMPSCI_162/distributed4.png" alt="distributed4.png" />
+</p>
+</div>
+
+<p>
+Each layer is defined by a <i>service</i> (what a layer does), the <i>service interface</i> (how to access the service), and a <i>protocol</i> (how peers communicate to implement the service).
+</p>
+</div>
+<div id="outline-container-org05881ab" class="outline-3">
+<h3 id="org05881ab"><span class="section-number-3">6.1.</span> Physical Layer</h3>
+<div class="outline-text-3" id="text-6-1">
+<ul class="org-ul">
+<li>Service: move information between two systems connected by a physical link.</li>
+<li>Interface: specifies how to send and receive bits.</li>
+<li>Protocol: coding scheme used to represent a bit, voltage levels, etc.</li>
+</ul>
+
+<p>
+Examples include coaxial cable, optical fiber links, transmitters, receivers, etc.
+</p>
+
+
+<div id="orgb6fed1c" class="figure">
+<p><img src="../static/COMPSCI_162/distributed5.png" alt="distributed5.png" />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgcfa41c5" class="outline-3">
+<h3 id="orgcfa41c5"><span class="section-number-3">6.2.</span> Datalink Layer</h3>
+<div class="outline-text-3" id="text-6-2">
+<ul class="org-ul">
+<li>Service: enable end hosts to exchange frames on the same physical link.</li>
+<li>Interface: send <i>frames</i> to other end <i>hosts</i>; receive <i>frames</i> addressed to end host.</li>
+<li>Protocol: addressing, MAC, etc.</li>
+</ul>
+
+<p>
+Each frame has a header wihch contains a source and a destination MAC address.
+</p>
+
+
+<div id="org6590d25" class="figure">
+<p><img src="../static/COMPSCI_162/distributed6.png" alt="distributed6.png" />
+</p>
+</div>
+
+<p>
+<b>Local area networks</b> or <b>LANs</b> are a group of hosts/devices that are in the same geographical proximity and use the same physical communication terminology. Examples include all laptops connected wirelessly at a café, or all host connected to wired Ethernet in an office.
+</p>
+
+<p>
+Hosts in the same LAN can also be connected by <b>switches</b>. A switch forwards frames only to the intended recipients, which is far more efficient than a broadcast channel.
+</p>
+
+<p>
+Typically, each network card is associated with two addresses:
+</p>
+
+<ul class="org-ul">
+<li><b>Media Access Control</b> (MAC) address (or physical address)</li>
+<li><b>IP</b> address (or network address)</li>
+</ul>
+
+<p>
+The MAC address is a 48-bit unique identifier that is <i>assigned by the card vendor</i> when it is manufactured, and should be unique for every card that is produced. The IP address is a 32-bit (or 128-bit for IPv6) address either assigned by a network administrator or dynamically assigned by the network.
+</p>
+</div>
+<div id="outline-container-org2f2db77" class="outline-4">
+<h4 id="org2f2db77"><span class="section-number-4">6.2.1.</span> MAC Protocols</h4>
+<div class="outline-text-4" id="text-6-2-1">
+<p>
+How do hosts access a broadcast media? How do multiple hosts who want to access this media prevent collisions? There are three solutions to this: channel partitioning, taking turns, or random access.
+</p>
+
+<p>
+Channel partitioning methods such as <b>frequency division multiple access</b> (<b>FDMA</b>) allocates some fraction of the bandwidth to each host. This allows it to share the channel efficiently and fairly at high load, but inefficently at low load (1/N bandwidth even if only 1 active node).
+</p>
+
+<p>
+We can also take turns, such as with a <b>token ring</b>. The idea is that we can pass around the token between the active hosts, and a host can only send data if it has the token. It is more efficient at low loads because there is also overhead in acquiring the token, and it is vulnerable to failures involving failed nodes or lost tokens.
+</p>
+
+<p>
+Finally, there is random access, which is very efficient at low load, but has collision overhead under high load. Collisions can be handled with <b>CSMA/CD</b>: carrier sense, multiple access with collision detection. Carrier sense means to not send unless the line is idle, collision detection means that the sender checks if a collision happens. Then, there is a <i>backoff scheme</i> where we choose a wait time before trying again. This simple scheme was used in Ethernet in the early 80&rsquo;s.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org60c3077" class="outline-3">
+<h3 id="org60c3077"><span class="section-number-3">6.3.</span> Network Layer</h3>
+<div class="outline-text-3" id="text-6-3">
+<ul class="org-ul">
+<li>Service: deliver packets to specified network address across multiple datalink layer networks.</li>
+<li>Interface: send <i>packets</i> to specified network address destination; receive <i>packets</i> destined for end host.</li>
+<li>Protocol: define network addresses, forwarding tables, packet forwarding.</li>
+</ul>
+
+<p>
+The network layer for the internet is built upon the <b>IP address</b>: a unique address assigned to a network device. It provides &ldquo;best-effort&rdquo; packet delivery, which is to say packets may be lost, corrupted, or delivered out of order.
+</p>
+
+
+<div id="orgcfd8093" class="figure">
+<p><img src="../static/COMPSCI_162/distributed7.png" alt="distributed7.png" />
+</p>
+</div>
+</div>
+<div id="outline-container-orga2a9952" class="outline-4">
+<h4 id="orga2a9952"><span class="section-number-4">6.3.1.</span> IPv4 Address Space</h4>
+<div class="outline-text-4" id="text-6-3-1">
+<p>
+The IPv4 standard defines a 32-bit integer used as the destination of an IP packet. It is often written as four dot-separated integers, with each integer from 0 to 255 (thus representing 8 times 4 which is 32 bits). A <b>subnet</b> is a network containing hosts with related IP addresses. The subnet is identified by a 32-bit value, bits which differ set to zero, followed by a slash and a mask. For example, <code>128.32.131.0/24</code> designates a subnet in which all the addresses look like <code>128.32.131.XX</code>. The <b>mask</b> is the number of <i>matching prefix bits</i>, and can be expressed as a single value (e.g. 24) or a set of ones in a 32-bit value (e.g. 255.255.255.0).
+</p>
+
+<p>
+The IP address space is divided into prefix-delimited ranges:
+</p>
+
+<ul class="org-ul">
+<li><b>Class A</b>: NN.0.0.0/8
+<ul class="org-ul">
+<li>NN is 1-126</li>
+<li>10.xx.yy.zz is <i>private</i></li>
+<li>127.xx.yy.zz. is <i>loopback</i></li>
+</ul></li>
+<li><b>Class B</b>: NN.MM.0.0/16
+<ul class="org-ul">
+<li>NN is 128-191, MM is 0-255</li>
+<li>172.[16-31].xx.yy are <i>private</i></li>
+</ul></li>
+<li><b>Class C</b>: NN.MM.LL.0/24
+<ul class="org-ul">
+<li>NN is 192-223, MM and LL are 0-255</li>
+<li>192.168.xx.yy are <i>private</i></li>
+</ul></li>
+</ul>
+
+<p>
+Address ranges are often owned by organizations. Additional network ranges are reserved for multicast.
+</p>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div id="postamble" class="status">
 <div class="footer">
@@ -648,7 +925,7 @@ Note that RPC is not performance transparent: there is a lot of overhead involve
                
              </div>
              <div class="last-modified">
-               Last modified: 2026-11-19 15:28
+               Last modified: 2026-11-24 17:06
              </div><script>
      window.addEventListener('DOMContentLoaded', (event) => {
          new PagefindUI({
