@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
 <head>
-<!-- 2026-11-24 Tue 17:06 -->
+<!-- 2026-11-30 Mon 10:47 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>非理想运算放大器</title>
@@ -127,19 +127,19 @@
 <h2>&#30446;&#24405;</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org4e54d28">1. 实体运放模型</a></li>
-<li><a href="#orgbaef0e0">2. 运放的非理想性质</a>
+<li><a href="#orgb7edbda">1. 实体运放模型</a></li>
+<li><a href="#orgf83e11b">2. 运放的非理想性质</a>
 <ul>
-<li><a href="#orgd74a83d">2.1. Gain-Bandwidth</a></li>
-<li><a href="#org70cf832">2.2. Offset Voltage</a></li>
-<li><a href="#orgcff5b84">2.3. Slewing</a></li>
+<li><a href="#org40a75ae">2.1. Gain-Bandwidth</a></li>
+<li><a href="#org2bb3222">2.2. Offset Voltage</a></li>
+<li><a href="#orgcadc2c6">2.3. Slewing</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org4e54d28" class="outline-2">
-<h2 id="org4e54d28"><span class="section-number-2">1.</span> 实体运放模型</h2>
+<div id="outline-container-orgb7edbda" class="outline-2">
+<h2 id="orgb7edbda"><span class="section-number-2">1.</span> 实体运放模型</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 一个实体的运算放大器通常由以下两个模块组成：
@@ -246,11 +246,11 @@
 </p>
 </div>
 </div>
-<div id="outline-container-orgbaef0e0" class="outline-2">
-<h2 id="orgbaef0e0"><span class="section-number-2">2.</span> 运放的非理想性质</h2>
+<div id="outline-container-orgf83e11b" class="outline-2">
+<h2 id="orgf83e11b"><span class="section-number-2">2.</span> 运放的非理想性质</h2>
 <div class="outline-text-2" id="text-2">
 <p>
-当我们分析一个<a href="file:///home/lnjng/Org/notes/EECS_16B/opamps.html#org18a0774">理想运放</a>时，我们做了一些跟现实世界中不同的假设：
+当我们分析一个<a href="file:///home/lnjng/Org/notes/EECS_16B/opamps.html#org233fe46">理想运放</a>时，我们做了一些跟现实世界中不同的假设：
 </p>
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
@@ -316,11 +316,11 @@
 </table>
 
 <p>
-In particular, we have already seen how we can use <a href="file:///home/lnjng/Org/notes/EECS_16B/opamps.html#orgc4b5e2f">negative feedback</a> to decouple the closed-loop gain from the non-ideal open-loop gain of the op-amp, provided that the open-loop gain is very large.
+In particular, we have already seen how we can use <a href="file:///home/lnjng/Org/notes/EECS_16B/opamps.html#orgb9b9681">negative feedback</a> to decouple the closed-loop gain from the non-ideal open-loop gain of the op-amp, provided that the open-loop gain is very large.
 </p>
 </div>
-<div id="outline-container-orgd74a83d" class="outline-3">
-<h3 id="orgd74a83d"><span class="section-number-3">2.1.</span> Gain-Bandwidth</h3>
+<div id="outline-container-org40a75ae" class="outline-3">
+<h3 id="org40a75ae"><span class="section-number-3">2.1.</span> Gain-Bandwidth</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 Using our OTA plus unity buffer model, by Ohm's Law we can derive the gain to be \(A_0 = G_mR_x\). The capacitor provides us with a pole whose cutoff frequency is \(\omega_c = \frac{1}{R_xC_x}\). An interesting observation is that the <b>gain-bandwidth product</b> depends only on the values of \(G_m\) and \(C_x\):
@@ -335,22 +335,22 @@ We can increase our bandwidth by around \(1 + \beta A_0\) if we use negative fee
 </p>
 
 
-<div id="orga6eb3d7" class="figure">
+<div id="org85d5809" class="figure">
 <p><img src="../static/ELENG_105/nonideal_opamps1.png" alt="nonideal_opamps1.png" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org70cf832" class="outline-3">
-<h3 id="org70cf832"><span class="section-number-3">2.2.</span> Offset Voltage</h3>
+<div id="outline-container-org2bb3222" class="outline-3">
+<h3 id="org2bb3222"><span class="section-number-3">2.2.</span> Offset Voltage</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 Real op-amps often have a nonzero DC offset voltage. This offset voltage can often be trimmed by connecting a potentiometer to the two offset-nulling terminals of the op-amp. The wiper of the potentiometer is connected to the negative supply of the op-amp.
 </p>
 </div>
 </div>
-<div id="outline-container-orgcff5b84" class="outline-3">
-<h3 id="orgcff5b84"><span class="section-number-3">2.3.</span> Slewing</h3>
+<div id="outline-container-orgcadc2c6" class="outline-3">
+<h3 id="orgcadc2c6"><span class="section-number-3">2.3.</span> Slewing</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Real amplifier output is limited by its <b>slew rate</b>, or the maximum rate of change at the output:
