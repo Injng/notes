@@ -1,0 +1,544 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-12-01 Tue 15:55 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Networking</title>
+<meta name="generator" content="Org Mode" />
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+   <script src="/pagefind/pagefind-ui.js"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/scheme.min.js"></script>
+   <script src="/riscvasm.min.js"></script>
+   <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-frappe.css">
+   <link rel="stylesheet" href="/style.css" type="text/css"/>
+   <script>hljs.highlightAll();</script>
+
+          <style>
+          /* From: https://endlessparentheses.com/public/css/endless.css */
+          /* See also: https://meta.superuser.com/questions/4788/css-for-the-new-kbd-style */
+          kbd
+          {
+            -moz-border-radius: 6px;
+            -moz-box-shadow: 0 1px 0 rgba(0,0,0,0.2),0 0 0 2px #fff inset;
+            -webkit-border-radius: 6px;
+            -webkit-box-shadow: 0 1px 0 rgba(0,0,0,0.2),0 0 0 2px #fff inset;
+            background-color: #f7f7f7;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2),0 0 0 2px #fff inset;
+            color: #333;
+            display: inline-block;
+            font-family: 'Droid Sans Mono', monospace;
+            font-size: 80%;
+            font-weight: normal;
+            line-height: inherit;
+            margin: 0 .1em;
+            padding: .08em .4em;
+            text-shadow: 0 1px 0 #fff;
+            word-spacing: -4px;
+        
+            box-shadow: 2px 2px 2px #222; /* MA: An extra I've added. */
+          }
+          </style>
+          <link rel="stylesheet" type="text/css" href="https://alhassy.github.io/org-special-block-extras/tooltipster/dist/css/tooltipster.bundle.min.css"/>
+        
+          <link rel="stylesheet" type="text/css" href="https://alhassy.github.io/org-special-block-extras/tooltipster/dist/css/plugins/tooltipster/sideTip/themes/tooltipster-sideTip-punk.min.css" />
+        
+          <script type="text/javascript">
+              if (typeof jQuery == 'undefined') {
+                  document.write(unescape('%3Cscript src="https://code.jquery.com/jquery-1.10.0.min.js"%3E%3C/script%3E'));
+              }
+          </script>
+        
+           <script type="text/javascript"            src="https://alhassy.github.io/org-special-block-extras/tooltipster/dist/js/tooltipster.bundle.min.js"></script>
+        
+            <script>
+                   $(document).ready(function() {
+                       $('.tooltip').tooltipster({
+                           theme: 'tooltipster-punk',
+                           contentAsHTML: true,
+                           animation: 'grow',
+                           delay: [100,500],
+                           // trigger: 'click'
+                           trigger: 'custom',
+                           triggerOpen: {
+                               mouseenter: true
+                           },
+                           triggerClose: {
+                               originClick: true,
+                               scroll: true
+                           }
+           });
+                   });
+               </script>
+        
+          <style>
+             abbr {color: red;}
+        
+             .tooltip { border-bottom: 1px dotted #000;
+                        color:red;
+                        text-decoration: none;}
+          </style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<div id="search"></div><div class="breadcrumb"><a href="/">Home</a> <span>→</span> <a href="/COMPSCI_162/index.html">COMPSCI 162</a></div>
+</div>
+<div id="content" class="content">
+<h1 class="title">Networking</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org7e0b9b1">1. Network Layering</a>
+<ul>
+<li><a href="#org040b8c1">1.1. Physical Layer</a></li>
+<li><a href="#org91bd23e">1.2. Datalink Layer</a>
+<ul>
+<li><a href="#org18fbb21">1.2.1. MAC Protocols</a></li>
+</ul>
+</li>
+<li><a href="#orga32a5ac">1.3. Network Layer</a>
+<ul>
+<li><a href="#orgbae6645">1.3.1. IPv4 Address Space</a></li>
+<li><a href="#orgb7d4b33">1.3.2. Routing</a></li>
+<li><a href="#org2a4625b">1.3.3. Domain Name System</a></li>
+</ul>
+</li>
+<li><a href="#org68ed80d">1.4. Transport Layer</a></li>
+<li><a href="#org8b1d3b8">1.5. Application Layer</a></li>
+</ul>
+</li>
+<li><a href="#org0b36da0">2. Network Address Translation</a></li>
+<li><a href="#org3d54d7c">3. Transmission Control Protocol</a>
+<ul>
+<li><a href="#orga7e89c8">3.1. Congestion</a></li>
+<li><a href="#org6733221">3.2. Open Connection</a></li>
+<li><a href="#org07cdaac">3.3. Close Connection</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org7e0b9b1" class="outline-2">
+<h2 id="org7e0b9b1"><span class="section-number-2">1.</span> Network Layering</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+We define networking protocols into many <i>levels</i>, each with a different responsibility:
+</p>
+
+<ol class="org-ol">
+<li><b>Physical layer</b>: mechanical and electrical network</li>
+<li><b>Link layer</b>: packet formats, error control (e.g. CSMA/CD)</li>
+<li><b>Network layer</b>: network routing and addressing</li>
+<li><b>Transport layer</b>: reliable message delivery</li>
+</ol>
+
+
+<div id="org1b34877" class="figure">
+<p><img src="../static/COMPSCI_162/distributed3.png" alt="distributed3.png" />
+</p>
+</div>
+
+<p>
+We can use the <b>OSI model</b> for layering (Open Systems Interconnection). It defines seven layers, of which <b>Internet Protocol</b> (IP) uses five; the functionalities of the missing layers are provided by the Application layer:
+</p>
+
+
+<div id="orgbbf168a" class="figure">
+<p><img src="../static/COMPSCI_162/distributed4.png" alt="distributed4.png" />
+</p>
+</div>
+
+<p>
+Each layer is defined by a <i>service</i> (what a layer does), the <i>service interface</i> (how to access the service), and a <i>protocol</i> (how peers communicate to implement the service).
+</p>
+</div>
+<div id="outline-container-org040b8c1" class="outline-3">
+<h3 id="org040b8c1"><span class="section-number-3">1.1.</span> Physical Layer</h3>
+<div class="outline-text-3" id="text-1-1">
+<ul class="org-ul">
+<li>Service: move information between two systems connected by a physical link.</li>
+<li>Interface: specifies how to send and receive bits.</li>
+<li>Protocol: coding scheme used to represent a bit, voltage levels, etc.</li>
+</ul>
+
+<p>
+Examples include coaxial cable, optical fiber links, transmitters, receivers, etc. Routing is limited to within a physical link (wire) or perhaps through a switch, and packets of a limited size (the <b>maximum transfer unit</b> or MTU, often 200-1500 bytes).
+</p>
+
+
+<div id="org682e950" class="figure">
+<p><img src="../static/COMPSCI_162/distributed5.png" alt="distributed5.png" />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org91bd23e" class="outline-3">
+<h3 id="org91bd23e"><span class="section-number-3">1.2.</span> Datalink Layer</h3>
+<div class="outline-text-3" id="text-1-2">
+<ul class="org-ul">
+<li>Service: enable end hosts to exchange frames on the same physical link.</li>
+<li>Interface: send <i>frames</i> to other end <i>hosts</i>; receive <i>frames</i> addressed to end host.</li>
+<li>Protocol: addressing, MAC, etc.</li>
+</ul>
+
+<p>
+Each frame has a header wihch contains a source and a destination MAC address.
+</p>
+
+
+<div id="orga16ce29" class="figure">
+<p><img src="../static/COMPSCI_162/distributed6.png" alt="distributed6.png" />
+</p>
+</div>
+
+<p>
+<b>Local area networks</b> or <b>LANs</b> are a group of hosts/devices that are in the same geographical proximity and use the same physical communication terminology. Examples include all laptops connected wirelessly at a café, or all host connected to wired Ethernet in an office.
+</p>
+
+<p>
+Hosts in the same LAN can also be connected by <b>switches</b>. A switch forwards frames only to the intended recipients, which is far more efficient than a broadcast channel.
+</p>
+
+<p>
+Typically, each network card is associated with two addresses:
+</p>
+
+<ul class="org-ul">
+<li><b>Media Access Control</b> (MAC) address (or physical address)</li>
+<li><b>IP</b> address (or network address)</li>
+</ul>
+
+<p>
+The MAC address is a 48-bit unique identifier that is <i>assigned by the card vendor</i> when it is manufactured, and should be unique for every card that is produced. The IP address is a 32-bit (or 128-bit for IPv6) address either assigned by a network administrator or dynamically assigned by the network.
+</p>
+</div>
+<div id="outline-container-org18fbb21" class="outline-4">
+<h4 id="org18fbb21"><span class="section-number-4">1.2.1.</span> MAC Protocols</h4>
+<div class="outline-text-4" id="text-1-2-1">
+<p>
+How do hosts access a broadcast media? How do multiple hosts who want to access this media prevent collisions? There are three solutions to this: channel partitioning, taking turns, or random access.
+</p>
+
+<p>
+Channel partitioning methods such as <b>frequency division multiple access</b> (<b>FDMA</b>) allocates some fraction of the bandwidth to each host. This allows it to share the channel efficiently and fairly at high load, but inefficently at low load (1/N bandwidth even if only 1 active node).
+</p>
+
+<p>
+We can also take turns, such as with a <b>token ring</b>. The idea is that we can pass around the token between the active hosts, and a host can only send data if it has the token. It is more efficient at low loads because there is also overhead in acquiring the token, and it is vulnerable to failures involving failed nodes or lost tokens.
+</p>
+
+<p>
+Finally, there is random access, which is very efficient at low load, but has collision overhead under high load. Collisions can be handled with <b>CSMA/CD</b>: carrier sense, multiple access with collision detection. Carrier sense means to not send unless the line is idle, collision detection means that the sender checks if a collision happens. Then, there is a <i>backoff scheme</i> where we choose a wait time before trying again. This simple scheme was used in Ethernet in the early 80&rsquo;s.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orga32a5ac" class="outline-3">
+<h3 id="orga32a5ac"><span class="section-number-3">1.3.</span> Network Layer</h3>
+<div class="outline-text-3" id="text-1-3">
+<ul class="org-ul">
+<li>Service: deliver packets to specified network address across multiple datalink layer networks.</li>
+<li>Interface: send <i>packets</i> to specified network address destination; receive <i>packets</i> destined for end host.</li>
+<li>Protocol: define network addresses, forwarding tables, packet forwarding.</li>
+</ul>
+
+<p>
+The network layer for the internet is built upon the <b>IP address</b>: a unique address assigned to a network device. It provides &ldquo;best-effort&rdquo; packet delivery, which is to say packets may be lost, corrupted, or delivered out of order (called a <i>datagram service</i>).
+</p>
+
+
+<div id="org5ac0450" class="figure">
+<p><img src="../static/COMPSCI_162/distributed7.png" alt="distributed7.png" />
+</p>
+</div>
+</div>
+<div id="outline-container-orgbae6645" class="outline-4">
+<h4 id="orgbae6645"><span class="section-number-4">1.3.1.</span> IPv4 Address Space</h4>
+<div class="outline-text-4" id="text-1-3-1">
+<p>
+The IPv4 standard defines a 32-bit integer used as the destination of an IP packet. It is often written as four dot-separated integers, with each integer from 0 to 255 (thus representing 8 times 4 which is 32 bits). A <b>subnet</b> is a network containing hosts with related IP addresses. The subnet is identified by a 32-bit value, bits which differ set to zero, followed by a slash and a mask. For example, <code>128.32.131.0/24</code> designates a subnet in which all the addresses look like <code>128.32.131.XX</code>. The <b>mask</b> is the number of <i>matching prefix bits</i>, and can be expressed as a single value (e.g. 24) or a set of ones in a 32-bit value (e.g. 255.255.255.0).
+</p>
+
+<p>
+The IP address space is divided into prefix-delimited ranges:
+</p>
+
+<ul class="org-ul">
+<li><b>Class A</b>: NN.0.0.0/8
+<ul class="org-ul">
+<li>NN is 1-126</li>
+<li>10.xx.yy.zz is <i>private</i></li>
+<li>127.xx.yy.zz. is <i>loopback</i></li>
+</ul></li>
+<li><b>Class B</b>: NN.MM.0.0/16
+<ul class="org-ul">
+<li>NN is 128-191, MM is 0-255</li>
+<li>172.[16-31].xx.yy are <i>private</i></li>
+</ul></li>
+<li><b>Class C</b>: NN.MM.LL.0/24
+<ul class="org-ul">
+<li>NN is 192-223, MM and LL are 0-255</li>
+<li>192.168.xx.yy are <i>private</i></li>
+</ul></li>
+</ul>
+
+<p>
+Address ranges are often owned by organizations. Additional network ranges are reserved for multicast.
+</p>
+
+<p>
+We use IP address and not MAC addresses for network routing because MAC does not scale. First of all, a MAC address stays the same as your location changes. Moreover, IP scales much better: IP addresses can be aggregated, e.g. all IP addresses at UC Berkeley start with 0xA9E5, so any address of the form 0xA9E5**** belongs to Berkeley.
+</p>
+</div>
+</div>
+<div id="outline-container-orgb7d4b33" class="outline-4">
+<h4 id="orgb7d4b33"><span class="section-number-4">1.3.2.</span> Routing</h4>
+<div class="outline-text-4" id="text-1-3-2">
+<p>
+A <b>wide area network</b> or <b>WAN</b> is a network that covers a broad area (e.g. city, state, country, entire world). For example, the Internet is a WAN. A WAN connects multiple separate LANs, often with <b>routers</b>.
+</p>
+
+<p>
+A router forwards each packet received on an <b>incoming link</b> to an <b>outgoing link</b> based on the packet&rsquo;s destination IP address. Packets are buffered before being forwarded. It also has a <i>routing table</i>, which is a mapping between an IP address and the output link. We don&rsquo;t need 4 billion entries in the table, though, we can just route by subnet. For subnets without explicit entries, there is also a <b>default route</b> which forwards the packet to a more authoritative router.
+</p>
+
+<p>
+How exactly do you set up routing tables? No single machine knows the entire topology, and the topology is constantly changing. We need a dynamic algorithm that acquires routing tables. The <b>Border Gateway Protocol</b> (BGP) is one algorithm that does this and is used to connect large networks.
+</p>
+</div>
+</div>
+<div id="outline-container-org2a4625b" class="outline-4">
+<h4 id="org2a4625b"><span class="section-number-4">1.3.3.</span> Domain Name System</h4>
+<div class="outline-text-4" id="text-1-3-3">
+<p>
+How to map human-readable names to IP address? If we type in ssl.berkeley.edu, we need to map it to 128.32.13.233; and for www.google.com, we may map it to different addresses depending on location and load!
+</p>
+
+<p>
+The <b>Domain Name System</b> or <b>DNS</b> is a hierarchical mechanism for naming. A name is divided in <i>domains</i>, from right to left: www.eecs.berkeley.edu. Each domain is owned by a particular organization: the top level (e.g. .com) is handled by <b>ICANN</b> (Internet Corporation for Assigned Numbers and Names), with subsequent levels owned by organizations.
+</p>
+
+<p>
+Names are then <b>resolved</b> to their proper IP addresses. Correct resolution is very important, as if an attacker gives you an incorrect mapping, they can get you to route to a different server. DNS can be thought of a weak link in this regard, as we need to avoid substitution attacks. In July 2008, for example, a hole in DNS security was found where if one person in an ISP convinced to load a particular web page, then all users of that ISP ended up pointing at that wrong address.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org68ed80d" class="outline-3">
+<h3 id="org68ed80d"><span class="section-number-3">1.4.</span> Transport Layer</h3>
+<div class="outline-text-3" id="text-1-4">
+<ul class="org-ul">
+<li>Service: provide end-to-end communication between processes and demultiplex communications between hosts.</li>
+<li>Interface: send message to specific process at given destination; local process receives messages sent to it.</li>
+<li>Protocol: port numbers, flow control, packetization, framing, etc.</li>
+</ul>
+
+<p>
+Examples of transport layer protocols include TCP and UDP. Basic routing only gets us from machine to machine; we want process to process. To do so, we add <b>ports</b>, which are 16-bit identifiers. A connection is defined by a <b>five-tuple</b>:
+</p>
+
+<ol class="org-ol">
+<li>Source address</li>
+<li>Source port</li>
+<li>Destination address</li>
+<li>Destination port</li>
+<li>Protocol</li>
+</ol>
+
+
+<div id="org6ffa189" class="figure">
+<p><img src="../static/COMPSCI_162/distributed8.png" alt="distributed8.png" />
+</p>
+</div>
+
+<p>
+The <b>Unreliable Datagram Protocol</b> (UDP, IP protocol 17), for example, uses datagrams: an unreliable, unordered packet sent from source user to destination user (call it UDP/IP). UDP can be thought of as an extension of &ldquo;best-effort&rdquo; IP but with multiplexing/demultiplexing between processes.
+</p>
+
+<p>
+The <b>Transmission Control Protocol</b> (TCP, IP protocol 6), however, implements reliable in-order delivery of packets. It includes connection setup and teardown, discards corrupted packets, retransmits lost packets, flow control, and congestion control (TCP/IP).
+</p>
+
+<p>
+Other protocols include the <b>Datagram Congestion Control Protocol</b> (DCCP), <b>Stream Control Transmission Protocol</b> (SCTP), and the <b>Reliable Data Protocol</b> (RDP).
+</p>
+</div>
+</div>
+<div id="outline-container-org8b1d3b8" class="outline-3">
+<h3 id="org8b1d3b8"><span class="section-number-3">1.5.</span> Application Layer</h3>
+<div class="outline-text-3" id="text-1-5">
+<ul class="org-ul">
+<li>Service: any service provided to the end user.</li>
+<li>Interface: depends on the application.</li>
+<li>Protocol: depends on the application.</li>
+</ul>
+
+<p>
+Examples include Zoom, SMTP (email), and HTTP (web).
+</p>
+
+
+<div id="org67a0260" class="figure">
+<p><img src="../static/COMPSCI_162/distributed9.png" alt="distributed9.png" />
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org0b36da0" class="outline-2">
+<h2 id="org0b36da0"><span class="section-number-2">2.</span> Network Address Translation</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+<b>Network Address Translation</b> or <b>NAT</b> allows multiple clients to share the same public IP. Its purpose is to translate connections with private IP addresses to the public IP address (say of a firewall).
+</p>
+
+<p>
+NAT operates in both the network and transport layers. It rewrites source and destination IP addresses in packet headers as traffic passes through the firewall. It can also track connections and rewrite TCP or UDP port numbers when using Port Address Translation.
+</p>
+</div>
+</div>
+<div id="outline-container-org3d54d7c" class="outline-2">
+<h2 id="org3d54d7c"><span class="section-number-2">3.</span> Transmission Control Protocol</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+All physical networks can garble or drop packets. We need reliable message delivery on top of unreliable packets.
+</p>
+
+<p>
+We can ensure the transmission of packets by using acknowledgements. The receiver must acknowledge (by sending &ldquo;ACK&rdquo;) when a packet is received properly at the destination; if the sender doesn&rsquo;t get an ACK after a timeout, retransmit. Note that the sender not getting an ACK doesn&rsquo;t necessarily mean that the packet didn&rsquo;t make it: the ACK itself could&rsquo;ve gotten dropped!
+</p>
+
+<p>
+Using this idea, we can implement stop-and-wait with no packet loss:
+</p>
+
+
+<div id="orgfd8dd1b" class="figure">
+<p><img src="../static/COMPSCI_162/networking1.png" alt="networking1.png" />
+</p>
+</div>
+
+<p>
+We send, wait for ACK, then repeat. The Round Trip Time (RTT) is the time it takes for a packet to travel to the receiver and back, and \(d\) is the one-way latency. Assuming symmetric latency, \(\text{RTT} = 2d\). So bandwidth is then 1 packet per RTT. But suppose that RTT is 100 ms and 1 packet is 1500 bytes, then our throughput is 120 Kbps: very inefficient!
+</p>
+
+<p>
+We also have to deal with <i>duplication</i> when we retransmit. The solution is to put a sequence number in the message to identify re-transmitted packets. The receiver checks for duplicate numbers and discards them if detected. If we have enough such identifiers, we can start pipelining packets to maximize bandwidth:
+</p>
+
+
+<div id="orgae4162d" class="figure">
+<p><img src="../static/COMPSCI_162/networking2.png" alt="networking2.png" />
+</p>
+</div>
+
+<p>
+A single TCP connection needs four total queues: a send and receive queue on both sides. A host&rsquo;s <b>window size</b> for a TCP connection is how much remaining space it has in its receive queue. A host advertises its window size in every TCP packet it sends. For TCP, the window is in bytes, not packets:
+</p>
+
+
+<div id="org7405645" class="figure">
+<p><img src="../static/COMPSCI_162/networking3.png" alt="networking3.png" />
+</p>
+</div>
+</div>
+<div id="outline-container-orga7e89c8" class="outline-3">
+<h3 id="orga7e89c8"><span class="section-number-3">3.1.</span> Congestion</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+We also want to avoid <b>congestion</b> with TCP. Congestion is closely related to the window size at sender: too big of a window size means we are putting too much data into the network. We try to match the rate of sending packets with the rate the slowest link can accommodate. TCP tries to &ldquo;slow start:&rdquo; if no timeout, slowly increase window size. Timeout implies congestion, so we cut the window size in half.
+</p>
+</div>
+</div>
+<div id="outline-container-org6733221" class="outline-3">
+<h3 id="org6733221"><span class="section-number-3">3.2.</span> Open Connection</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+The goal is to agree on a set of parameters, i.e. the start sequence number for each side. It must be unique, because if it is possible to predict sequence numbers, then it might be possible for an attacker to hijack TCP connections.
+</p>
+
+<p>
+To open a connection, we use a 3-way handshake process:
+</p>
+
+
+<div id="org878cbe1" class="figure">
+<p><img src="../static/COMPSCI_162/networking4.png" alt="networking4.png" />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org07cdaac" class="outline-3">
+<h3 id="org07cdaac"><span class="section-number-3">3.3.</span> Close Connection</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+A connection is not closed until both sides agree:
+</p>
+
+
+<div id="org6ea30db" class="figure">
+<p><img src="../static/COMPSCI_162/networking5.png" alt="networking5.png" />
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<div class="footer">
+               <p>Author: Lin Jiang</p>
+               
+             </div>
+             <div class="last-modified">
+               Last modified: 2026-12-01 15:55
+             </div><script>
+     window.addEventListener('DOMContentLoaded', (event) => {
+         new PagefindUI({
+            element: '#search',
+            showSubResults: true,
+            bundlePath: '/pagefind/'
+         });
+     });
+    </script>
+</div>
+</body>
+</html>
