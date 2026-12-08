@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-11-06 Fri 14:33 -->
+<!-- 2026-12-08 Tue 14:52 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>I/O Devices</title>
@@ -127,29 +127,29 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org25a0895">1. I/O Devices</a>
+<li><a href="#orgf914ede">1. I/O Devices</a>
 <ul>
-<li><a href="#org92e9273">1.1. Device Access</a></li>
+<li><a href="#orgc499349">1.1. Device Access</a></li>
 </ul>
 </li>
-<li><a href="#org3606ae6">2. Hard Disk Drives (HDD)</a>
+<li><a href="#org59e455a">2. Hard Disk Drives (HDD)</a>
 <ul>
-<li><a href="#orgc9b5234">2.1. Shingled Magnetic Recording</a></li>
-<li><a href="#org0a3f92b">2.2. Performance</a>
+<li><a href="#orgb23bcf0">2.1. Shingled Magnetic Recording</a></li>
+<li><a href="#org5e40c87">2.2. Performance</a>
 <ul>
-<li><a href="#org461e601">2.2.1. Queueing</a></li>
+<li><a href="#org627db69">2.2.1. Queueing</a></li>
 </ul>
 </li>
-<li><a href="#org3654ca4">2.3. Disk Controller</a></li>
-<li><a href="#org1e4bfbd">2.4. Disk Scheduling</a></li>
+<li><a href="#orgc169710">2.3. Disk Controller</a></li>
+<li><a href="#orge2d84e2">2.4. Disk Scheduling</a></li>
 </ul>
 </li>
-<li><a href="#org6c42371">3. Solid State Disks (SSD)</a></li>
+<li><a href="#org6d65070">3. Solid State Disks (SSD)</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org25a0895" class="outline-2">
-<h2 id="org25a0895"><span class="section-number-2">1.</span> I/O Devices</h2>
+<div id="outline-container-orgf914ede" class="outline-2">
+<h2 id="orgf914ede"><span class="section-number-2">1.</span> I/O Devices</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Without I/O, computers are useless. But, we have thousands of devices, each slightly different: how can we standardize access to these devices? Devices are also unreliable and inconsistent. I/O devices you recognize are supported by I/O controllers. Processors read and write from them using I/O registers.
@@ -163,8 +163,8 @@ I/O devices can be categorized based on their <b>access patterns</b>. <b>Charact
 These devices are commonly connected on a <b>bus</b>, which is a common set of wires for communication among hardware devices, plus protocols for carrying out transactions. <b>PCI</b> started as a parallel bus: for a 32-bit system, it had 32 address wires, 32 data wires, and power lines. <b>PCI Express</b> (PCIe) however is no longer a parallel bus, but rather a collection of fast serial channels or &ldquo;lanes.&rdquo; Devices can use as many serial channels as they need to achieve a desired bandwidth.
 </p>
 </div>
-<div id="outline-container-org92e9273" class="outline-3">
-<h3 id="org92e9273"><span class="section-number-3">1.1.</span> Device Access</h3>
+<div id="outline-container-orgc499349" class="outline-3">
+<h3 id="orgc499349"><span class="section-number-3">1.1.</span> Device Access</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 The CPU interacts with I/O devices through <b>device controllers</b>, which contains a set of registers that can be read and written, and may contain memory for request queues, etc. Processor can access these registers in two ways: <b>port-mapped I/O</b> (in, out instructions) and <b>memory-mapped I/O</b> (registers/memory appear in physical address space, use load and store instructions).
@@ -176,15 +176,15 @@ Alternatively, <b>direct memory access</b> (DMA) allows the I/O device to direct
 </div>
 </div>
 </div>
-<div id="outline-container-org3606ae6" class="outline-2">
-<h2 id="org3606ae6"><span class="section-number-2">2.</span> Hard Disk Drives (HDD)</h2>
+<div id="outline-container-org59e455a" class="outline-2">
+<h2 id="org59e455a"><span class="section-number-2">2.</span> Hard Disk Drives (HDD)</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 <b>Hard disk drives</b> (HDDs) are an example of <i>magnetic</i> memory storage. An arm is held above a platter to read it:
 </p>
 
 
-<div id="org4852a4e" class="figure">
+<div id="orgc039ea9" class="figure">
 <p><img src="../static/COMPSCI_162/io1.png" alt="io1.png" />
 </p>
 </div>
@@ -201,15 +201,15 @@ The unit of transfer here is the sector, which are traditionally 512 bytes large
 For the operating system, the unit of transfer is often a &ldquo;block&rdquo; instead, which is usually a group of sectors. The block is usually defined equivalent to how large a physical page in memory is.
 </p>
 </div>
-<div id="outline-container-orgc9b5234" class="outline-3">
-<h3 id="orgc9b5234"><span class="section-number-3">2.1.</span> Shingled Magnetic Recording</h3>
+<div id="outline-container-orgb23bcf0" class="outline-3">
+<h3 id="orgb23bcf0"><span class="section-number-3">2.1.</span> Shingled Magnetic Recording</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 <b>Shingled magnetic recording</b> (SMR) is a technique used to overlap tracks in order to yield greater density of storage. Normally, <b>conventional magnetic recording</b> (CMR) is used, but with shingled recording, new tracks that are written overlap previously written tracks (similar to roof shingles). While this increases the density of data, it also makes writing to a track harder since it also overwrites adjacent tracks:
 </p>
 
 
-<div id="orgb0066e1" class="figure">
+<div id="org7f17dbf" class="figure">
 <p><img src="../static/COMPSCI_162/io2.png" alt="io2.png" />
 </p>
 </div>
@@ -219,8 +219,8 @@ Thus, a write to an SMR drive may trigger a cascade of rewrites down the line.
 </p>
 </div>
 </div>
-<div id="outline-container-org0a3f92b" class="outline-3">
-<h3 id="org0a3f92b"><span class="section-number-3">2.2.</span> Performance</h3>
+<div id="outline-container-org5e40c87" class="outline-3">
+<h3 id="org5e40c87"><span class="section-number-3">2.2.</span> Performance</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 Read/write data is a three-step process:
@@ -236,11 +236,11 @@ Read/write data is a three-step process:
 Thus, the total read/write time is a combination of these times plus your software and hardware controller times.
 </p>
 </div>
-<div id="outline-container-org461e601" class="outline-4">
-<h4 id="org461e601"><span class="section-number-4">2.2.1.</span> Queueing</h4>
+<div id="outline-container-org627db69" class="outline-4">
+<h4 id="org627db69"><span class="section-number-4">2.2.1.</span> Queueing</h4>
 <div class="outline-text-4" id="text-2-2-1">
 <p>
-Assume requests arrive at regular intervals, take a fixed time to process, and there is plenty of time between requests. Call the number of operations the server can handle per second the <b>service rate</b>, and the number of requests per second the <b>arrival rate</b>. Then, the <b>utilization</b> is defined as arrival arte over the service rate.
+Assume requests arrive at regular intervals, take a fixed time to process, and there is plenty of time between requests. Call the number of operations the server can handle per second the <b>service rate</b>, and the number of requests per second the <b>arrival rate</b>. Then, the <b>utilization</b> is defined as arrival rate over the service rate.
 </p>
 
 <p>
@@ -289,8 +289,8 @@ where \(C\) is the squared coefficient of variance \(\frac{\sigma^2}{\mu^2}\).
 </div>
 </div>
 </div>
-<div id="outline-container-org3654ca4" class="outline-3">
-<h3 id="org3654ca4"><span class="section-number-3">2.3.</span> Disk Controller</h3>
+<div id="outline-container-orgc169710" class="outline-3">
+<h3 id="orgc169710"><span class="section-number-3">2.3.</span> Disk Controller</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 Sector sparing: remap bad sectors transparently to spare sectors on the same surface
@@ -299,8 +299,8 @@ Track skewing: sector numbers offset from one track to the next to allow for dis
 </p>
 </div>
 </div>
-<div id="outline-container-org1e4bfbd" class="outline-3">
-<h3 id="org1e4bfbd"><span class="section-number-3">2.4.</span> Disk Scheduling</h3>
+<div id="outline-container-orge2d84e2" class="outline-3">
+<h3 id="orge2d84e2"><span class="section-number-3">2.4.</span> Disk Scheduling</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 Since disks can only service one request at a time, we have a number of options to schedule these requests:
@@ -315,15 +315,15 @@ Since disks can only service one request at a time, we have a number of options 
 </div>
 </div>
 </div>
-<div id="outline-container-org6c42371" class="outline-2">
-<h2 id="org6c42371"><span class="section-number-2">3.</span> Solid State Disks (SSD)</h2>
+<div id="outline-container-org6d65070" class="outline-2">
+<h2 id="org6d65070"><span class="section-number-2">3.</span> Solid State Disks (SSD)</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 <b>Solid state disks</b> (SSDs) replace the rotating magnetic media with <i>flash memory</i>. Since flash memory has no moving parts, they are very lightweight; however, they are more expensive than magnetic media. One flash memory cell looks something like this:
 </p>
 
 
-<div id="org24e8472" class="figure">
+<div id="org33dbb31" class="figure">
 <p><img src="../static/COMPSCI_162/io3.png" alt="io3.png" />
 </p>
 </div>
@@ -348,7 +348,7 @@ Data is read and written in page-sized chunks. Before writing to a page, data in
                
              </div>
              <div class="last-modified">
-               Last modified: 2026-11-06 14:29
+               Last modified: 2026-12-02 13:50
              </div><script>
      window.addEventListener('DOMContentLoaded', (event) => {
          new PagefindUI({

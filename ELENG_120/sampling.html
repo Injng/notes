@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-11-24 Tue 17:06 -->
+<!-- 2026-12-08 Tue 14:52 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sampling Theory</title>
@@ -84,6 +84,38 @@
                         color:red;
                         text-decoration: none;}
           </style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 </head>
 <body>
 <div id="preamble" class="status">
@@ -95,15 +127,99 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd1d162c">1. Impulse Train Sampling</a></li>
+<li><a href="#org29bb0ce">1. Impulse Train Sampling</a>
+<ul>
+<li><a href="#org24083b9">1.1. Aliasing</a></li>
+</ul>
+</li>
+<li><a href="#org4865169">2. Interpolation</a></li>
 </ul>
 </div>
 </div>
 <p>
 In the real world, we cannot key an uncountably infinite number of points in a continuous time signal. Therefore, in order to process this signal, we must discretize it in some manner. Here, we shall discuss <b>sampling theory</b>, which concerns itself with the discretization of a signal <i>along time</i>. This gives us a discrete time signal, <i>not</i> a digital signal. A digital signal must also have discrete amplitude, which is the subject of <b>quantization theory</b>.
 </p>
-<div id="outline-container-orgd1d162c" class="outline-2">
-<h2 id="orgd1d162c"><span class="section-number-2">1.</span> Impulse Train Sampling</h2>
+<div id="outline-container-org29bb0ce" class="outline-2">
+<h2 id="org29bb0ce"><span class="section-number-2">1.</span> Impulse Train Sampling</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+We can use multiplying by an impulse train as a way to represent the sampling of a continuous-time signal at regular intervals. This method is known as <b>impulse train sampling</b>:
+</p>
+
+
+<div id="org8dd2b5b" class="figure">
+<p><img src="../static/ELENG_120/sampling1.png" alt="sampling1.png" />
+</p>
+</div>
+
+<p>
+It is easier to make some arguments in the frequency domain. If the frequency spectrum of our original signal is a single triangle centered at the origin, then applying impulse train sampling results in many copies of that triangle:
+</p>
+
+
+<div id="orgf677ef6" class="figure">
+<p><img src="../static/ELENG_120/sampling2.png" alt="sampling2.png" />
+</p>
+</div>
+
+<p>
+Specifically, say our original continuous signal is \(x_c(t)\). Our impulse train can be represented as \(p(t) = \sum_{l=-\infty}^{\infty}\delta(t-lT_s)\), where \(T_s\) is our <b>sampling period</b>. The sampled output is then \(x_p(t)=x_c(t)p(t)\). In the frequency domain, this is equivalent to \(X_p(\omega) = \frac{1}{2\pi}(X_c * P)(\omega)\). If the above is what we get as \(X_p(\omega)\), then we can reconstruct our original input by applying a ideal low pass filter with a gain of \(T_s\) on the center triangle.
+</p>
+</div>
+<div id="outline-container-org24083b9" class="outline-3">
+<h3 id="org24083b9"><span class="section-number-3">1.1.</span> Aliasing</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+However, the above makes the assumption that (1) \(x_c\) is band-limited and (2) we are sampling fast enough. If we don&rsquo;t sample fast enough, the triangles in the frequency domain overlap and we get <b>aliasing</b>:
+</p>
+
+
+<div id="orgc79de13" class="figure">
+<p><img src="../static/ELENG_120/sampling3.png" alt="sampling3.png" />
+</p>
+</div>
+
+<p>
+Say the bandwidth of our original message comes up to a maximum frequency of \(\omega_M\). Clearly, we have to put some limits on the maximum frequency or our sampling rate in order for us to prevent aliasing. Specifically, as the above illustrates, we want \(\omega_s-\omega_M > \omega_M\). This gives us the Whittaker-Nyquist-Kotelnikov-Shannon sampling theorem, commonly referred to as the <b>Nyquist-Shannon sampling theorem</b> or just the <i>sampling theorem</i>:
+</p>
+
+\begin{align}
+\boxed{\omega_s > 2\omega_M}
+\end{align}
+
+<p>
+The value \(2\omega_M\) is also often called the <b>Nyquist rate</b>, wich provides a sufficient <i>but not necessary</i> conditions for recoverability.
+</p>
+
+<p>
+If we cannot change the rate at which we sample, we can do some preprocessing of our input signal \(x_c\) such that it satisfies the Nyquist criterion. This can be done using a lowpass filter to filter out any frequency content that exceeds what we want. That filter is known as an <b>anti-alias filter</b>.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org4865169" class="outline-2">
+<h2 id="org4865169"><span class="section-number-2">2.</span> Interpolation</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+After sampling a signal, to reconstruct it we must use an <b>interpolation filter</b>. The most simple of this was described in the previous section as an ideal lowpass filter in the frequency domain, which renders itself as a rectangular signal. We know that the time domain equivlanet is a sinc function; more specifically, \(h(t) = sinc\left(\frac{t}{T_s}\right)\). In the time domain, our reconstructed function is then the convolution between the sampled version and this sinc:
+</p>
+
+\begin{align}
+x_r(t) &= (x_p * h)(t) \notag \\
+&= \sum_{l=-\infty}^{\infty}x_c(lT_s)(\delta_{lT_s}*h)(t) \notag \\
+&= \sum_{l=-\infty}^{\infty}x_c(lT_s)h(t-lT_s) \notag
+\end{align}
+
+<p>
+Here we see that in the time domain, we get a <i>linear combination of sincs</i>, which are actually mutually orthogonal to one another. We can see this in action in the time domain view below:
+</p>
+
+
+<div id="org086204c" class="figure">
+<p><img src="../static/ELENG_120/sampling4.png" alt="sampling4.png" />
+</p>
+</div>
+</div>
 </div>
 </div>
 <div id="postamble" class="status">
@@ -112,7 +228,7 @@ In the real world, we cannot key an uncountably infinite number of points in a c
                
              </div>
              <div class="last-modified">
-               Last modified: 2026-11-22 14:22
+               Last modified: 2026-12-08 14:51
              </div><script>
      window.addEventListener('DOMContentLoaded', (event) => {
          new PagefindUI({

@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-01 Tue 15:22 -->
+<!-- 2026-12-08 Tue 14:52 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Distributed Systems</title>
@@ -127,22 +127,38 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5309597">1. Protocols</a></li>
-<li><a href="#org57fa1db">2. End-to-End Argument</a></li>
-<li><a href="#orgd171589">3. Distributed Decision Making</a>
+<li><a href="#orgd6abe67">1. Protocols</a></li>
+<li><a href="#org4e333f5">2. End-to-End Argument</a></li>
+<li><a href="#orgdfb84dc">3. Distributed Decision Making</a>
 <ul>
-<li><a href="#org1e931a6">3.1. General&rsquo;s Paradox</a></li>
-<li><a href="#org27604ea">3.2. Two-Phase Commit</a></li>
-<li><a href="#org979e186">3.3. Byzantine General&rsquo;s Problem</a></li>
+<li><a href="#org2dd4a21">3.1. General&rsquo;s Paradox</a></li>
+<li><a href="#org814e4d6">3.2. Two-Phase Commit</a></li>
+<li><a href="#org69e9f06">3.3. Byzantine General&rsquo;s Problem</a></li>
 </ul>
 </li>
-<li><a href="#org724eb39">4. Remote Procedure Calls</a></li>
-<li><a href="#orgdcdb899">5. Distributed File Systems</a>
+<li><a href="#orgd09f348">4. Remote Procedure Calls</a></li>
+<li><a href="#orgfc4690b">5. Distributed File Systems</a>
 <ul>
-<li><a href="#org4738de1">5.1. Virtual Filesystem Switch</a></li>
-<li><a href="#orgac55ed6">5.2. Network File System</a></li>
-<li><a href="#org99d07e1">5.3. Andrew File System</a></li>
-<li><a href="#orgc6cfc8a">5.4. Network-Attached Storage</a></li>
+<li><a href="#orgdb19ad4">5.1. Virtual Filesystem Switch</a></li>
+<li><a href="#org1f388c4">5.2. Network File System</a></li>
+<li><a href="#org04abe42">5.3. Andrew File System</a></li>
+<li><a href="#orgca75494">5.4. Network-Attached Storage</a></li>
+</ul>
+</li>
+<li><a href="#org36ee7bd">6. Authentication and Authorization</a>
+<ul>
+<li><a href="#org6e02b9b">6.1. Private Key Cryptography</a></li>
+<li><a href="#org7562377">6.2. Public Key Cryptography</a></li>
+<li><a href="#org6c29a2f">6.3. Secure Hash Function</a></li>
+<li><a href="#orgcec5642">6.4. Signatures</a></li>
+<li><a href="#orgf9d5ddc">6.5. SSL</a></li>
+<li><a href="#org365c8a8">6.6. Authorization</a></li>
+</ul>
+</li>
+<li><a href="#org26c8f17">7. The Chord Distributed System</a>
+<ul>
+<li><a href="#org29922c3">7.1. Joining Operation</a></li>
+<li><a href="#org7e90e6b">7.2. Finger Tables</a></li>
 </ul>
 </li>
 </ul>
@@ -155,15 +171,15 @@ A <b>centralized system</b> consists of major functions performed by a single ph
 <p>
 However, reality has been disappointing at times. We see worse avilability since a distributed system ends up being dependent on every machine being up (&ldquo;a distributed system is one in which the failure of a computer you didn&rsquo;t even know existed can render your own computer unusable&rdquo; — Leslie Lamport). It often has worse reliability, as the system could lose data if any machine crashes. Coordination is also generally more difficult, as we must coordinate multiple copies of shared state information. Security is an issue as well: can you trust the other members of a distributed application enough to even perform a protocol correctly?
 </p>
-<div id="outline-container-org5309597" class="outline-2">
-<h2 id="org5309597"><span class="section-number-2">1.</span> Protocols</h2>
+<div id="outline-container-orgd6abe67" class="outline-2">
+<h2 id="orgd6abe67"><span class="section-number-2">1.</span> Protocols</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Distributed systems have to communicate, and they do so via <i>communication protocols</i>. The Internet, for example uses many protocols, but there is only <i>one network-layer protocol</i>: <b>IP</b>.
 </p>
 
 
-<div id="org41c8291" class="figure">
+<div id="org93aa580" class="figure">
 <p><img src="../static/COMPSCI_162/distributed1.png" alt="distributed1.png" />
 </p>
 </div>
@@ -179,8 +195,8 @@ This &ldquo;narrow waist&rdquo; facilitates interoperability:
 </ul>
 </div>
 </div>
-<div id="outline-container-org57fa1db" class="outline-2">
-<h2 id="org57fa1db"><span class="section-number-2">2.</span> End-to-End Argument</h2>
+<div id="outline-container-org4e333f5" class="outline-2">
+<h2 id="org4e333f5"><span class="section-number-2">2.</span> End-to-End Argument</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 &ldquo;End-to-End Arguments in System Design&rdquo; by Saltzer, Reed, and Clark (1984) was a hugely influential paper that proposed what is known as the <b>end-to-end argument</b>: that some types of network functionality can only be correctly implemented <i>end-to-end</i>.
@@ -205,15 +221,15 @@ If hosts can implement functionality correctly, implement it in a lower layer <i
 </p>
 </div>
 </div>
-<div id="outline-container-orgd171589" class="outline-2">
-<h2 id="orgd171589"><span class="section-number-2">3.</span> Distributed Decision Making</h2>
+<div id="outline-container-orgdfb84dc" class="outline-2">
+<h2 id="orgdfb84dc"><span class="section-number-2">3.</span> Distributed Decision Making</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Distributed decision making is desirable as it is more fault tolerant. A groupt of machines can come to a decision even if one or more of them fail during the process.
 </p>
 </div>
-<div id="outline-container-org1e931a6" class="outline-3">
-<h3 id="org1e931a6"><span class="section-number-3">3.1.</span> General&rsquo;s Paradox</h3>
+<div id="outline-container-org2dd4a21" class="outline-3">
+<h3 id="org2dd4a21"><span class="section-number-3">3.1.</span> General&rsquo;s Paradox</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Say we have two generals on separate mountains that can only communicate via messengers. Critically, however, these messengers can be captured. The two generals wish to coordinate an attack: if they attack at different times, they all die; if they attack at the same time, they win.
@@ -228,8 +244,8 @@ The answer is no, even if all messages get through. This is because there is no 
 </p>
 </div>
 </div>
-<div id="outline-container-org27604ea" class="outline-3">
-<h3 id="org27604ea"><span class="section-number-3">3.2.</span> Two-Phase Commit</h3>
+<div id="outline-container-org814e4d6" class="outline-3">
+<h3 id="org814e4d6"><span class="section-number-3">3.2.</span> Two-Phase Commit</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 Since we can&rsquo;t solve the General&rsquo;s Paradox (i.e. simultaneous action), let&rsquo;s solve a relaxed problem. We want two or more machines to agree to do something (or not do it), atomically. There are no constraints on time here, just that it will eventually happen.
@@ -244,7 +260,7 @@ During the prepare phase, the coordinator asks all participants to either promis
 </p>
 
 <p>
-During the commit phase, if anyone votes to abort, thec coordinator writes abort in its log and tells everyone to abort; each records abort in their respective logs. On the other hand, if all participants vote to commit, then the coordinator writes commit to its log. Then the coordinator asks all nodes to commit; each node responds with ACK, and once coordinator receives all ACKs, the coordinator writes <i>got commit</i> to its log.
+During the commit phase, if anyone votes to abort, the coordinator writes abort in its log and tells everyone to abort; each records abort in their respective logs. On the other hand, if all participants vote to commit, then the coordinator writes commit to its log. Then the coordinator asks all nodes to commit; each node responds with ACK, and once coordinator receives all ACKs, the coordinator writes <i>got commit</i> to its log.
 </p>
 
 <p>
@@ -615,8 +631,8 @@ However, there is an undesirable feature of two-phase commit, which is that it b
 </ul>
 </div>
 </div>
-<div id="outline-container-org979e186" class="outline-3">
-<h3 id="org979e186"><span class="section-number-3">3.3.</span> Byzantine General&rsquo;s Problem</h3>
+<div id="outline-container-org69e9f06" class="outline-3">
+<h3 id="org69e9f06"><span class="section-number-3">3.3.</span> Byzantine General&rsquo;s Problem</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Say we have one general and \(n-1\) lieutenants (\(n\) players total). However, some number of these (including the general) can be <i>malicious</i>. The commanding general must send an order to his lieutenants such that the following <i>integrity constraints</i> apply:
@@ -637,8 +653,8 @@ One solution is the <b>Byzantine Fault Tolerance</b> (BFT) algorithm, which allo
 </div>
 </div>
 </div>
-<div id="outline-container-org724eb39" class="outline-2">
-<h2 id="org724eb39"><span class="section-number-2">4.</span> Remote Procedure Calls</h2>
+<div id="outline-container-orgd09f348" class="outline-2">
+<h2 id="orgd09f348"><span class="section-number-2">4.</span> Remote Procedure Calls</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 <b>Remote procedure call</b> (RPC) is a way to call a procedure on a remote machine such that it looks like an ordinary function call. The idea is that the RPC service automates all the complexity of translating between representations of data on each side and communicating between machines. &ldquo;Stubs&rdquo; provide glue on the client/server, responsible for serializing and/or deserializing incoming or outgoing data. A <i>stub generator</i> is involved to generate these stubs, often from a <b>interface definition language</b> (IDL), which outputs source code in the appropriate language.
@@ -649,22 +665,22 @@ Note that RPC is not performance transparent: there is a lot of overhead involve
 </p>
 </div>
 </div>
-<div id="outline-container-orgdcdb899" class="outline-2">
-<h2 id="orgdcdb899"><span class="section-number-2">5.</span> Distributed File Systems</h2>
+<div id="outline-container-orgfc4690b" class="outline-2">
+<h2 id="orgfc4690b"><span class="section-number-2">5.</span> Distributed File Systems</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 In a distributed <a href="filesystem.html#org2faef87">file system</a>, we want transparent access to files stored on a <i>remote disk</i>. To do this, we <b>mount</b> remote files onto our local file system, where a directory in the local file system resolves to remote files.
 </p>
 </div>
-<div id="outline-container-org4738de1" class="outline-3">
-<h3 id="org4738de1"><span class="section-number-3">5.1.</span> Virtual Filesystem Switch</h3>
+<div id="outline-container-orgdb19ad4" class="outline-3">
+<h3 id="orgdb19ad4"><span class="section-number-3">5.1.</span> Virtual Filesystem Switch</h3>
 <div class="outline-text-3" id="text-5-1">
 <p>
 The enabling architecture for this is the <b>virtual filesystem switch</b>, or <b>VFS</b>. VFS acts as an abstraction layer so that the operating system can interact with multiple different types of file systems at the same time:
 </p>
 
 
-<div id="org82d7335" class="figure">
+<div id="org48e5013" class="figure">
 <p><img src="../static/COMPSCI_162/distributed2.png" alt="distributed2.png" />
 </p>
 </div>
@@ -685,8 +701,8 @@ Note that there is no specific directory object (it is just a file). Additionall
 </p>
 </div>
 </div>
-<div id="outline-container-orgac55ed6" class="outline-3">
-<h3 id="orgac55ed6"><span class="section-number-3">5.2.</span> Network File System</h3>
+<div id="outline-container-org1f388c4" class="outline-3">
+<h3 id="org1f388c4"><span class="section-number-3">5.2.</span> Network File System</h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 The <b>Network File System</b> (<b>NFS</b>) was developed by Sun Microsystems in 1984 as a distributed file system. It consists of three layers:
@@ -711,11 +727,11 @@ The NFS protocol has weak consistency when it comes to caches. It is up to the c
 </p>
 </div>
 </div>
-<div id="outline-container-org99d07e1" class="outline-3">
-<h3 id="org99d07e1"><span class="section-number-3">5.3.</span> Andrew File System</h3>
+<div id="outline-container-org04abe42" class="outline-3">
+<h3 id="org04abe42"><span class="section-number-3">5.3.</span> Andrew File System</h3>
 <div class="outline-text-3" id="text-5-3">
 <p>
-The <b>Andrew File System</b> (<b>AFS</b>) developed at Carnegie-Mellon and later folded into commercial products by IBM incorporates <i>callbacks</i>: the servre records who has a copy of each file. On changes, the server immediately tells all clients with the old copy, so clients don&rsquo;t have to spend bandwidth on polling.
+The <b>Andrew File System</b> (<b>AFS</b>) developed at Carnegie-Mellon and later folded into commercial products by IBM incorporates <i>callbacks</i>: the server records who has a copy of each file. On changes, the server immediately tells all clients with the old copy, so clients don&rsquo;t have to spend bandwidth on polling.
 </p>
 
 <p>
@@ -723,12 +739,164 @@ Changes by clients are also not propagated to the server until <code>close()</co
 </p>
 </div>
 </div>
-<div id="outline-container-orgc6cfc8a" class="outline-3">
-<h3 id="orgc6cfc8a"><span class="section-number-3">5.4.</span> Network-Attached Storage</h3>
+<div id="outline-container-orgca75494" class="outline-3">
+<h3 id="orgca75494"><span class="section-number-3">5.4.</span> Network-Attached Storage</h3>
 <div class="outline-text-3" id="text-5-4">
 <p>
 The <b>CAP theorem</b> states that you cannot have consistency, availability, and partition-tolerance at the same time (otherwise known as Brewer&rsquo;s theorem). <b>Consistency</b> means that changes appear to everyone in the same serial order. <b>Availability</b> means that a client can get a result at any time. <b>Partition-tolerance</b> means that the system continues to work even when the network becomes partitioned.
 </p>
+</div>
+</div>
+</div>
+<div id="outline-container-org36ee7bd" class="outline-2">
+<h2 id="org36ee7bd"><span class="section-number-2">6.</span> Authentication and Authorization</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+What if our identity must be established across networks? We need both <i>encryption</i> (privacy, restricts receivers) and <i>authentication</i> (remote authenticity, restrict senders).
+</p>
+</div>
+<div id="outline-container-org6e02b9b" class="outline-3">
+<h3 id="org6e02b9b"><span class="section-number-3">6.1.</span> Private Key Cryptography</h3>
+<div class="outline-text-3" id="text-6-1">
+<p>
+<b>Private key encryption</b> uses a single key for both encryption and decryption. Important properties of private key cryptography are:
+</p>
+
+<ul class="org-ul">
+<li>can&rsquo;t derive plaintext from ciphertext without access to key</li>
+<li>can&rsquo;t derive key from plaintext and ciphertext</li>
+<li>as long as password stays secret, get both secrecy and authentication</li>
+</ul>
+
+<p>
+A critical step in private key cryptography is key distribution. How do you get the shared secret to both places? We must negotiate the key over some private channel, which could be a physical key card or an authentication server (such as <b>Kerberos</b>).
+</p>
+</div>
+</div>
+<div id="outline-container-org7562377" class="outline-3">
+<h3 id="org7562377"><span class="section-number-3">6.2.</span> Public Key Cryptography</h3>
+<div class="outline-text-3" id="text-6-2">
+<p>
+We can perform key distribution without an authentication server using <b>public key encryption</b>. The idea is having two keys, one private and one public, that are mathematically related to each other but really hard to derive one from the other.
+</p>
+
+<p>
+The key here is that you can encrypt with a public key, but that message can only be decrypted using the corresponding private key. Similarly, messages encrypted with the private key can be decrypted using the corresponding public key.
+</p>
+
+<p>
+Examples of public key algorithms include <b>RSA</b> (Rivest, Shamir, and Adleman) as well as <b>ECC</b> (Elliptic Curve Cryptography).
+</p>
+</div>
+</div>
+<div id="outline-container-org6c29a2f" class="outline-3">
+<h3 id="org6c29a2f"><span class="section-number-3">6.3.</span> Secure Hash Function</h3>
+<div class="outline-text-3" id="text-6-3">
+<p>
+A <b>hash function</b> is a short summary of data, often called the <b>digest</b> of a message. The hash produced by the hash function is considered secure if:
+</p>
+
+<ul class="org-ul">
+<li>given the digest of one message, it is infeasible to find another message with the same digest</li>
+<li>it is infeasible to locate two messages in general with the same hash (which <b>collide</b>)</li>
+<li>a small change in the message changes many bits in the digest (can&rsquo;t tell anything about the message from the hash)</li>
+</ul>
+
+<p>
+Several standard hash functions include <b>MD5</b> (128-bit output) and <b>SHA-256</b> (256-bit output). We can securely do an expensive read from a network server in this manner over an unsecured channel, as long as we ensure that the hash is correct. Therefore, the only secure communication required is that of the hash, which is cheap.
+</p>
+</div>
+</div>
+<div id="outline-container-orgcec5642" class="outline-3">
+<h3 id="orgcec5642"><span class="section-number-3">6.4.</span> Signatures</h3>
+<div class="outline-text-3" id="text-6-4">
+<p>
+Given a public key cryptosystem, is it possible to 
+</p>
+
+<p>
+Say we want \(X\) to sign message \(M\). We can use a <b>signature</b>, which is the digest of the message encrypted by the private key of \(X\). We then send this signature along with \(M\). Now, anyone can verify that \(M\) was signed by \(X\) by using the public key to decrypt the signature and match the digest.
+</p>
+
+<p>
+Now, how do we know that the version of the public key is really from \(X\)? The answer is a <b>certificate authority</b>: \(X\) goes to a certificate authority organization and presents identifying papers. The organization then signs the key: \([X_{\text{public}}, H(X_{\text{public}}^{\text{CA}_{\text{private}}})]\).
+</p>
+</div>
+</div>
+<div id="outline-container-orgf9d5ddc" class="outline-3">
+<h3 id="orgf9d5ddc"><span class="section-number-3">6.5.</span> SSL</h3>
+<div class="outline-text-3" id="text-6-5">
+<p>
+Port 443 is used for <i>secure http</i>. The server has a certificate signed by a certificate authority, which contains server info, the public key, and an expiration date. 
+</p>
+
+<ol class="org-ol">
+<li>Client sends a 28-byte random nonce \(n_c\) to server.</li>
+<li>Server returns its own 28-byte random nonce \(n_s\) plus its certificate \(c_s\).</li>
+<li>Client verifies certificate by checking with public key of certificate authority compiled into browser (as well as expiration date).</li>
+<li>Client picks 46-byte <i>premaster secret</i> (\(pms\)), encrypts it with the public key of server, and sends to server.</li>
+<li>Now, both client server have \(n_c, n_s, pms\). They can now compute a 48-bit master secret to use for communication.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org365c8a8" class="outline-3">
+<h3 id="org365c8a8"><span class="section-number-3">6.6.</span> Authorization</h3>
+<div class="outline-text-3" id="text-6-6">
+<p>
+<b>Authorization</b> is concerned with who is allowed to do what in a system. This can be visualized using an <b>access control matrix</b>, with all the permissions in the system. Resources are laid out across the top, and domains in columns.
+</p>
+
+<p>
+The <b>principle of least privilege</b> states that programs, users, and systems should get only enough privileges to perform their tasks. In practice, this is very hard to do as it is hard to figure out what the minimum set of privileges is required to run programs.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org26c8f17" class="outline-2">
+<h2 id="org26c8f17"><span class="section-number-2">7.</span> The Chord Distributed System</h2>
+<div class="outline-text-2" id="text-7">
+<p>
+The problem with key/value stores is that we have a directory that contains a number of entries equal to the number of key/value tuples in the system. This system needs to be scalable to tens or hundreds of billions of entries!
+</p>
+
+<p>
+The solution is consistent hashing, which provides a mechanism to divide key/value pairs among a set of machines on the network.
+</p>
+
+<p>
+We associate to each node a unique id in an uni-dimensional space \([0, 2m-1]\) and wraps around, called the <b>ring</b>. We partition this space across \(n\) machines:
+</p>
+
+
+<div id="org03daded" class="figure">
+<p><img src="../static/COMPSCI_162/distributed10.png" alt="distributed10.png" />
+</p>
+</div>
+
+<p>
+We assume that keys are in the same uni-dimensional space. The key/value pair shall then be stored on the node with the <i>smallest ID larger than the key</i>. When a new node joins the system, at most one other node transfer its data to the new node. We can then route around the ring and get to the server that we know contains the key/value pair, <i>without having a directory</i>! All we need is that each server know the next server. To guard against nodes failing, we can replicate key/value pairs across successive nodes to provide redundancy.
+</p>
+</div>
+<div id="outline-container-org29922c3" class="outline-3">
+<h3 id="org29922c3"><span class="section-number-3">7.1.</span> Joining Operation</h3>
+<div class="outline-text-3" id="text-7-1">
+<p>
+A new node needs to know who its successor is. This operation is basically the same as looking up a key in the ring: the request is routed until the correct server is returned. The new node can then derive its predecessor by asking its successor, since the successor&rsquo;s old predecessor is now its predecessor.
+</p>
+</div>
+</div>
+<div id="outline-container-org7e90e6b" class="outline-3">
+<h3 id="org7e90e6b"><span class="section-number-3">7.2.</span> Finger Tables</h3>
+<div class="outline-text-3" id="text-7-2">
+<p>
+Having to route around the entire ring can be very inefficient. To make it more efficient, we can use <b>finger tables</b>:
+</p>
+
+
+<div id="org1dd2480" class="figure">
+<p><img src="../static/COMPSCI_162/distributed11.png" alt="distributed11.png" />
+</p>
+</div>
 </div>
 </div>
 </div>
@@ -739,7 +907,7 @@ The <b>CAP theorem</b> states that you cannot have consistency, availability, an
                
              </div>
              <div class="last-modified">
-               Last modified: 2026-12-01 14:52
+               Last modified: 2026-12-03 15:30
              </div><script>
      window.addEventListener('DOMContentLoaded', (event) => {
          new PagefindUI({
