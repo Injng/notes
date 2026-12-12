@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-12-10 Thu 19:01 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laplace Transform</title>
+<meta name="generator" content="Org Mode" />
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+   <script src="/pagefind/pagefind-ui.js"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/scheme.min.js"></script>
+   <script src="/riscvasm.min.js"></script>
+   <link rel="stylesheet" href="//unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-frappe.css">
+   <link rel="stylesheet" href="/style.css" type="text/css"/>
+   <script>hljs.highlightAll();</script>
+
+          <style>
+          /* From: https://endlessparentheses.com/public/css/endless.css */
+          /* See also: https://meta.superuser.com/questions/4788/css-for-the-new-kbd-style */
+          kbd
+          {
+            -moz-border-radius: 6px;
+            -moz-box-shadow: 0 1px 0 rgba(0,0,0,0.2),0 0 0 2px #fff inset;
+            -webkit-border-radius: 6px;
+            -webkit-box-shadow: 0 1px 0 rgba(0,0,0,0.2),0 0 0 2px #fff inset;
+            background-color: #f7f7f7;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2),0 0 0 2px #fff inset;
+            color: #333;
+            display: inline-block;
+            font-family: 'Droid Sans Mono', monospace;
+            font-size: 80%;
+            font-weight: normal;
+            line-height: inherit;
+            margin: 0 .1em;
+            padding: .08em .4em;
+            text-shadow: 0 1px 0 #fff;
+            word-spacing: -4px;
+        
+            box-shadow: 2px 2px 2px #222; /* MA: An extra I've added. */
+          }
+          </style>
+          <link rel="stylesheet" type="text/css" href="https://alhassy.github.io/org-special-block-extras/tooltipster/dist/css/tooltipster.bundle.min.css"/>
+        
+          <link rel="stylesheet" type="text/css" href="https://alhassy.github.io/org-special-block-extras/tooltipster/dist/css/plugins/tooltipster/sideTip/themes/tooltipster-sideTip-punk.min.css" />
+        
+          <script type="text/javascript">
+              if (typeof jQuery == 'undefined') {
+                  document.write(unescape('%3Cscript src="https://code.jquery.com/jquery-1.10.0.min.js"%3E%3C/script%3E'));
+              }
+          </script>
+        
+           <script type="text/javascript"            src="https://alhassy.github.io/org-special-block-extras/tooltipster/dist/js/tooltipster.bundle.min.js"></script>
+        
+            <script>
+                   $(document).ready(function() {
+                       $('.tooltip').tooltipster({
+                           theme: 'tooltipster-punk',
+                           contentAsHTML: true,
+                           animation: 'grow',
+                           delay: [100,500],
+                           // trigger: 'click'
+                           trigger: 'custom',
+                           triggerOpen: {
+                               mouseenter: true
+                           },
+                           triggerClose: {
+                               originClick: true,
+                               scroll: true
+                           }
+           });
+                   });
+               </script>
+        
+          <style>
+             abbr {color: red;}
+        
+             .tooltip { border-bottom: 1px dotted #000;
+                        color:red;
+                        text-decoration: none;}
+          </style>
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<div id="search"></div><div class="breadcrumb"><a href="/">Home</a> <span>→</span> <a href="/ELENG_120/index.html">ELENG 120</a></div>
+</div>
+<div id="content" class="content">
+<h1 class="title">Laplace Transform</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org42237f0">1. Laplace Transform</a>
+<ul>
+<li><a href="#org6b9c934">1.1. Region of Convergence</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org42237f0" class="outline-2">
+<h2 id="org42237f0"><span class="section-number-2">1.</span> Laplace Transform</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+As we have seen previously, the <a href="EECS_16A/lti.html#org987def6">frequency response</a> of a LTI system when sent the complex exponential \(e^{i\omega n}\) is given by \(y(t) = H(\omega) e^{i\omega n}\). We can generalize \(s=\sigma + i\omega\), where \(\sigma = \text{Re}(s)\) and \(\omega= \text{Im}(s)\). Then, we have:
+</p>
+
+\begin{align}
+y(t) = X(s)e^{st}
+\end{align}
+
+<p>
+The <b>Laplace transform</b> of a general signal \(x(t)\) is then defined as:
+</p>
+
+\begin{align}
+\boxed{X(s) = \int_{-\infty}^{\infty} x(t)e^{-st}\text{ d}t}
+\end{align}
+
+<p>
+Note that when \(s=i\omega\), the transform simply corresponds to the Fourier transform of \(x(t)\). 
+</p>
+</div>
+<div id="outline-container-org6b9c934" class="outline-3">
+<h3 id="org6b9c934"><span class="section-number-3">1.1.</span> Region of Convergence</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+If we use the full \(s=\sigma + i\omega\), we find that:
+</p>
+
+\begin{align}
+X(\sigma + i\omega) = \int_{-\infty}^{\infty} \left[x(t)e^{-\sigma t}\right]e^{-i\omega t}\text{ d}t \notag
+\end{align}
+
+<p>
+We can view this as basically the Fourier transform of \(x(t)e^{-\sigma t}\). Therefore, the region of convergence (or ROC) of \(X(s)\) consists of those values \(s\) for which \(x(t)e^{-\sigma t}\) is absolutely integrable (so that its Fourier transform converges). Since it only depends on \(\sigma\), the ROC of \(X(s)\) <i>consists of strips parallel to the</i> \(i\omega\) <i>axis in the s-plane</i>.
+</p>
+
+<p>
+Additionally, for rational Laplace transforms, the <i>ROC does not contain any poles</i>. This is easily seen because since \(X(s)\) is infinite at a pole, \(x(t)e^{-\sigma t}\) is clearly not absolutely integrable there, and thus the ROC cannot contain values of \(s\) that are poles.
+</p>
+
+<p>
+For a right-sided signal (e.g. &ldquo;causal&rdquo;), the ROC will extend from some line to the right; for a left-sided signal, the ROC will extend from some line to the left; otherwise, the ROC will be bounded between two lines:
+</p>
+
+
+<div id="org887206f" class="figure">
+<p><img src="../static/ELENG_120/laplace_transform1.png" alt="laplace_transform1.png" />
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<div class="footer">
+               <p>Author: Lin Jiang</p>
+               
+             </div>
+             <div class="last-modified">
+               Last modified: 2026-12-10 19:01
+             </div><script>
+     window.addEventListener('DOMContentLoaded', (event) => {
+         new PagefindUI({
+            element: '#search',
+            showSubResults: true,
+            bundlePath: '/pagefind/'
+         });
+     });
+    </script>
+</div>
+</body>
+</html>
