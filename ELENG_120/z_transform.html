@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-10 Thu 19:01 -->
+<!-- 2026-12-12 Sat 16:25 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>z-Transform</title>
@@ -127,16 +127,22 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3028950">1. z-Transform</a>
+<li><a href="#orgfff93a2">1. z-Transform</a>
 <ul>
-<li><a href="#orgbc1b153">1.1. Region of Convergence</a></li>
+<li><a href="#org097d9c6">1.1. Region of Convergence</a></li>
+</ul>
+</li>
+<li><a href="#org78c3025">2. Properties of the z-Transform</a>
+<ul>
+<li><a href="#org074fa6b">2.1. Linearity</a></li>
+<li><a href="#orgf54c473">2.2. Time Shift Property</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org3028950" class="outline-2">
-<h2 id="org3028950"><span class="section-number-2">1.</span> z-Transform</h2>
+<div id="outline-container-orgfff93a2" class="outline-2">
+<h2 id="orgfff93a2"><span class="section-number-2">1.</span> z-Transform</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 As we have seen previously, the <a href="EECS_16A/lti.html#org987def6">frequency response</a> of a DT-LTI system when sent the complex exponential \(e^{i\omega n}\) is given by \(y[n] = H(\omega) e^{i\omega n}\). If we define \(z=re^{i\omega}\), we can generalize this to become:
@@ -154,8 +160,8 @@ The <b>z-transform</b> of a general discrete-time signal \(x[n]\) is then define
 \boxed{X(z) = \sum_{l=-\infty}^{\infty} x[l]z^{-l}}
 \end{align}
 </div>
-<div id="outline-container-orgbc1b153" class="outline-3">
-<h3 id="orgbc1b153"><span class="section-number-3">1.1.</span> Region of Convergence</h3>
+<div id="outline-container-org097d9c6" class="outline-3">
+<h3 id="org097d9c6"><span class="section-number-3">1.1.</span> Region of Convergence</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 If we plug in \(z=re^{i\omega}\), we get that the z-transform is:
@@ -170,7 +176,7 @@ We see that this is just the Fourier transform of \(x[n]r^{-n}\). Therefore, the
 </p>
 
 <p>
-Similar to the <a href="laplace_transform.html#org65b6b4e">region of convergence</a> for the Laplace transform, the ROC <i>does not contain any poles</i>.
+Similar to the <a href="laplace_transform.html#org6b9c934">region of convergence</a> for the Laplace transform, the ROC <i>does not contain any poles</i>.
 </p>
 
 <p>
@@ -178,10 +184,64 @@ For a right-sided signal (e.g. &ldquo;causal&rdquo;), the ROC will extend outwar
 </p>
 
 
-<div id="orgd333fc8" class="figure">
+<div id="orgec11772" class="figure">
 <p><img src="../static/ELENG_120/z_transform1.png" alt="z_transform1.png" />
 </p>
 </div>
+</div>
+</div>
+</div>
+<div id="outline-container-org78c3025" class="outline-2">
+<h2 id="org78c3025"><span class="section-number-2">2.</span> Properties of the z-Transform</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-org074fa6b" class="outline-3">
+<h3 id="org074fa6b"><span class="section-number-3">2.1.</span> Linearity</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+\(\require{mathtools}\)
+Linearity states that if
+</p>
+
+\begin{align}
+x_1[n] \xleftrightarrow{\:\mathcal{Z}} X_1(z) \; \text{ with ROC } = R_1 \notag
+\end{align}
+
+<p>
+and
+</p>
+
+\begin{align}
+x_2[n] \xleftrightarrow{\:\mathcal{Z}} X_2(z) \; \text{ with ROC } = R_2 \notag
+\end{align}
+
+<p>
+then
+</p>
+
+\begin{align}
+ax_1[n] + bx_[n] \xleftrightarrow{\:\mathcal{Z}} aX_1(z) + bX_2(z)\;\text{ with ROC containing } R_1 \cap R_2
+\end{align}
+</div>
+</div>
+<div id="outline-container-orgf54c473" class="outline-3">
+<h3 id="orgf54c473"><span class="section-number-3">2.2.</span> Time Shift Property</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+The time shift property states that if
+</p>
+
+\begin{align}
+x[n] \xleftrightarrow{\:\mathcal{Z}} X(z)\;\text{ with ROC } = R \notag
+\end{align}
+
+<p>
+then
+</p>
+
+\begin{align}
+x[n-n_0] \xleftrightarrow{\:\mathcal{Z}} z^{-n_0}X(z)\;\text{ with ROC = } R\text{, except for the possible addition or deletion of the origin or infinity}
+\end{align}
 </div>
 </div>
 </div>
@@ -192,7 +252,7 @@ For a right-sided signal (e.g. &ldquo;causal&rdquo;), the ROC will extend outwar
                
              </div>
              <div class="last-modified">
-               Last modified: 2026-12-10 19:00
+               Last modified: 2026-12-12 16:25
              </div><script>
      window.addEventListener('DOMContentLoaded', (event) => {
          new PagefindUI({
