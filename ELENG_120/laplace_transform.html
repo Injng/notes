@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-10 Thu 19:01 -->
+<!-- 2026-12-14 Mon 14:50 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Laplace Transform</title>
@@ -127,16 +127,22 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org42237f0">1. Laplace Transform</a>
+<li><a href="#org1762d2d">1. Laplace Transform</a>
 <ul>
-<li><a href="#org6b9c934">1.1. Region of Convergence</a></li>
+<li><a href="#orgdb47db5">1.1. Region of Convergence</a></li>
+</ul>
+</li>
+<li><a href="#org7f0ad41">2. Properties of the Laplace Transform</a>
+<ul>
+<li><a href="#orgc722531">2.1. Linearity</a></li>
+<li><a href="#org778d1b9">2.2. Time Shift Property</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org42237f0" class="outline-2">
-<h2 id="org42237f0"><span class="section-number-2">1.</span> Laplace Transform</h2>
+<div id="outline-container-org1762d2d" class="outline-2">
+<h2 id="org1762d2d"><span class="section-number-2">1.</span> Laplace Transform</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 As we have seen previously, the <a href="EECS_16A/lti.html#org987def6">frequency response</a> of a LTI system when sent the complex exponential \(e^{i\omega n}\) is given by \(y(t) = H(\omega) e^{i\omega n}\). We can generalize \(s=\sigma + i\omega\), where \(\sigma = \text{Re}(s)\) and \(\omega= \text{Im}(s)\). Then, we have:
@@ -158,8 +164,8 @@ The <b>Laplace transform</b> of a general signal \(x(t)\) is then defined as:
 Note that when \(s=i\omega\), the transform simply corresponds to the Fourier transform of \(x(t)\). 
 </p>
 </div>
-<div id="outline-container-org6b9c934" class="outline-3">
-<h3 id="org6b9c934"><span class="section-number-3">1.1.</span> Region of Convergence</h3>
+<div id="outline-container-orgdb47db5" class="outline-3">
+<h3 id="orgdb47db5"><span class="section-number-3">1.1.</span> Region of Convergence</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 If we use the full \(s=\sigma + i\omega\), we find that:
@@ -182,10 +188,64 @@ For a right-sided signal (e.g. &ldquo;causal&rdquo;), the ROC will extend from s
 </p>
 
 
-<div id="org887206f" class="figure">
+<div id="orgb8d3058" class="figure">
 <p><img src="../static/ELENG_120/laplace_transform1.png" alt="laplace_transform1.png" />
 </p>
 </div>
+</div>
+</div>
+</div>
+<div id="outline-container-org7f0ad41" class="outline-2">
+<h2 id="org7f0ad41"><span class="section-number-2">2.</span> Properties of the Laplace Transform</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-orgc722531" class="outline-3">
+<h3 id="orgc722531"><span class="section-number-3">2.1.</span> Linearity</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+\(\require{mathtools}\)
+Linearity states that if
+</p>
+
+\begin{align}
+x_1(t) \xleftrightarrow{\:\mathcal{L}} X_1(s) \; \text{ with ROC } = R_1 \notag
+\end{align}
+
+<p>
+and
+</p>
+
+\begin{align}
+x_2(t) \xleftrightarrow{\:\mathcal{L}} X_2(s) \; \text{ with ROC } = R_2 \notag
+\end{align}
+
+<p>
+then
+</p>
+
+\begin{align}
+ax_1(t) + bx_(t) \xleftrightarrow{\:\mathcal{L}} aX_1(s) + bX_2(s)\;\text{ with ROC containing } R_1 \cap R_2
+\end{align}
+</div>
+</div>
+<div id="outline-container-org778d1b9" class="outline-3">
+<h3 id="org778d1b9"><span class="section-number-3">2.2.</span> Time Shift Property</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+The time shift property states that if
+</p>
+
+\begin{align}
+x(t) \xleftrightarrow{\:\mathcal{L}} X(s)\;\text{ with ROC } = R \notag
+\end{align}
+
+<p>
+then
+</p>
+
+\begin{align}
+x(t-t_0) \xleftrightarrow{\:\mathcal{L}} e^{-st_0}X(s)\;\text{ with ROC = } R
+\end{align}
 </div>
 </div>
 </div>
@@ -196,7 +256,7 @@ For a right-sided signal (e.g. &ldquo;causal&rdquo;), the ROC will extend from s
                
              </div>
              <div class="last-modified">
-               Last modified: 2026-12-10 19:01
+               Last modified: 2026-12-14 14:50
              </div><script>
      window.addEventListener('DOMContentLoaded', (event) => {
          new PagefindUI({
